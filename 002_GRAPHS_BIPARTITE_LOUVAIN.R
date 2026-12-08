@@ -384,4 +384,11 @@ write.csv(
   file = file.path(results_dir, "conteo_1s_comunidades_comparaciones.csv"),
   row.names = FALSE
 )
+
+
+edges_same_comm %>%
+  group_by(louvain_comm, pattern) %>%
+  summarise(n_aristas = n(),
+            n_generos = n_distinct(from),
+            n_enzimas = n_distinct(to), .groups = "drop")
 save.image(paste0(results_dir,"/STEP3.RData"))
